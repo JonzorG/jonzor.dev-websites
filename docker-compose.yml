@@ -37,3 +37,11 @@ services:
     restart: unless-stopped
     volumes:
       - ./linktree-files:/usr/share/nginx/html
+
+  transfer:
+    build: ./transfer-files
+    container_name: jonzor-transfer
+    restart: unless-stopped
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
